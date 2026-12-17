@@ -1,0 +1,4 @@
+order_id,customer_id,order_datetime,amount,total_quantity,distinct_products,line_count
+SIM_2208bd41c1484b0ea0b7ad2dd8fedc18_1,SIM_CLIENT_1,2026-12-11 10:57:02,100.00,5,2,2
+SIM_2208bd41c1484b0ea0b7ad2dd8fedc18_2,SIM_CLIENT_2,2026-12-11 10:57:32,250.00,10,3,3
+SIM_2208bd41c1484b0ea0b7ad2dd8fedc18_3,SIM_CLIENT_1,2026-12-11 10:58:02,400.00,8,2,2

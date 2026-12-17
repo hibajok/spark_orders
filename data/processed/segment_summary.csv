@@ -1,0 +1,4 @@
+segment_id,customer_count,mean_order_count,mean_order_amount,mean_order_quantity
+0,1652,1.98,669.96,426.14
+1,1589,2.06,164.21,82.95
+2,1097,10.92,410.8,240.47

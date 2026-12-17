@@ -1,0 +1,3 @@
+order_id,customer_id,order_datetime,amount,total_quantity,distinct_products,line_count,orders_last_10min,alert_reason
+536792,15061,2010-12-02 15:28:00,30.00,24,1,1,6,Plus de 5 commandes sur les 10 dernières minutes
+553218,13408,2011-05-16 09:54:00,134.10,30,2,2,6,Plus de 5 commandes sur les 10 dernières minutes
