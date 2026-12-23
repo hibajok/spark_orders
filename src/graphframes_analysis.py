@@ -57,7 +57,7 @@ try:
     )
 
     spark.sparkContext.setLogLevel("ERROR")
-    spark.sparkContext.setCheckpointDir(str(checkpoint_dir))
+    
 
     hadoop_conf = spark.sparkContext._jsc.hadoopConfiguration()
 

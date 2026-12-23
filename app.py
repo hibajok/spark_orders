@@ -775,3 +775,100 @@ else:
         "Le degré mesure le nombre de clients par produit "
         "ou de produits par client. Il ne s'agit pas d'un score de fraude."
     )
+    st.subheader("Graphe clients–produits")
+
+degree_products_path = project_dir / "data" / "processed" / "graph_product_degree.csv"
+degree_clients_path = project_dir / "data" / "processed" / "graph_client_degree.csv"
+pagerank_path = project_dir / "data" / "processed" / "graph_pagerank_products.csv"
+
+if not (degree_products_path.is_file() and degree_clients_path.is_file()):
+    st.info("Lancez src/graph_analysis.py pour générer le graphe.")
+else:
+    product_degree = pd.read_csv(
+        degree_products_path,
+        dtype={"StockCode": "string"},
+    )
+
+    client_degree = pd.read_csv(
+        degree_clients_path,
+        dtype={"customer_id": "string"},
+    )
+
+    g1, g2, g3 = st.columns(3)
+
+    g1.metric("Produits du graphe", len(product_degree))
+    g2.metric("Clients du graphe", len(client_degree))
+    g3.metric(
+        "Arêtes client–produit",
+        f"{int(product_degree['client_count'].sum()):,}".replace(",", " "),
+    )
+
+    st.caption(
+        "Graphe biparti : degré = nombre de clients par produit "
+        "ou nombre de produits par client. "
+        "Ce n'est pas un score de fraude."
+    )
+
+    st.write("**Top 10 des produits les plus partagés entre clients**")
+
+    top_products = (
+        product_degree.nlargest(10, "client_count")
+        .set_index("StockCode")["client_count"]
+        .rename("Nombre de clients")
+    )
+
+    st.bar_chart(top_products)
+
+    degree_tab, clients_tab, pagerank_tab = st.tabs([
+        "Degrés des produits",
+        "Clients les plus diversifiés",
+        "PageRank",
+    ])
+
+    with degree_tab:
+        st.dataframe(
+            product_degree.sort_values(
+                "client_count",
+                ascending=False,
+            ),
+            width="stretch",
+            hide_index=True,
+        )
+
+    with clients_tab:
+        st.dataframe(
+            client_degree.nlargest(10, "product_count"),
+            width="stretch",
+            hide_index=True,
+        )
+
+    with pagerank_tab:
+        if not pagerank_path.is_file():
+            st.info(
+                "Lancez src/graphframes_v2.py pour calculer le PageRank."
+            )
+        else:
+            ranks = pd.read_csv(pagerank_path)
+
+            ranks["StockCode"] = (
+                ranks["id"].str.replace("P_", "", regex=False)
+            )
+
+            ranks = ranks[["StockCode", "pagerank"]].sort_values(
+                "pagerank",
+                ascending=False,
+            )
+
+            st.dataframe(
+                ranks,
+                width="stretch",
+                hide_index=True,
+            )
+
+            st.caption(
+                "PageRank mesure l'importance d'un produit "
+                "dans le réseau d'achats. "
+                "Composantes connexes : 1 seule composante "
+                "de 8 003 sommets, donc non discriminante. "
+                "Certains codes (POST, M, DOT) ne sont pas des produits."
+            )
